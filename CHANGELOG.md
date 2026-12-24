@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0](https://github.com/cheminfo/react-tree-svg/compare/v2.0.0...v2.1.0) (2026-12-24)
+
+
+### Features
+
+* add the naturalSize option ([44a6d76](https://github.com/cheminfo/react-tree-svg/commit/44a6d76f1358d560499c926403debd848a4f37cb))
+
+
+### Bug Fixes
+
+* make openchemlib an optional peer dependency ([720d159](https://github.com/cheminfo/react-tree-svg/commit/720d15962fdac40ea51fdcb0893bc71727a3f2b6))
+
 ## [2.0.0](https://github.com/cheminfo/react-tree-svg/compare/v1.5.1...v2.0.0) (2026-10-20)
 
 
