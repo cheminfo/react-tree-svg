@@ -214,6 +214,7 @@ Two renderers are included:
 | `getKey`               | depth-first index | A key unique among the drawn nodes.                                                                         |
 | `arrowRendererOptions` | `{}`              | How connectors are drawn, see below.                                                                        |
 | `idPrefix`             | from `useId`      | Prefix of the ids in the drawing. Give one per tree when several trees rendered on a server share a page.   |
+| `naturalSize`          | `false`           | Sizes the `<svg>` to the drawing, one unit to a pixel, instead of filling its container's width.            |
 | `svgProps`             | `{}`              | Props of the `<svg>`: `className`, `width`, `ref`, handlers… A `viewBox` here replaces the computed one.    |
 
 `arrowRendererOptions`:

@@ -74,6 +74,13 @@ export interface RenderOptions<TNode, TOptions> extends LayoutTreeOptions<
    */
   idPrefix?: string;
   /**
+   * Whether the `<svg>` takes the size of the drawing, one user unit to a
+   * pixel, rather than the width of its container. A `width` or a `height`
+   * in `svgProps` still wins.
+   * @default false
+   */
+  naturalSize?: boolean;
+  /**
    * Props of the `<svg>` element: `className`, `width`, `ref`, handlers…
    * A `viewBox` given here replaces the one computed from the bounds.
    * @default {}

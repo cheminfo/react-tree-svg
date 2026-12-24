@@ -34,6 +34,36 @@ test('TreeSvg draws the connectors beneath the boxes', () => {
   expect(svg?.getAttribute('viewBox')).toBe('0 0 460 200');
 });
 
+test('naturalSize gives the svg the size of the drawing, and svgProps still wins', () => {
+  const plain = draw(
+    <TreeSvg tree={getSimpleTree()} nodeRenderer={boxRenderer} />,
+  ).querySelector('svg');
+  const natural = draw(
+    <TreeSvg tree={getSimpleTree()} nodeRenderer={boxRenderer} naturalSize />,
+  ).querySelector('svg');
+  const narrowed = draw(
+    <TreeSvg
+      tree={getSimpleTree()}
+      nodeRenderer={boxRenderer}
+      naturalSize
+      svgProps={{ width: 230 }}
+    />,
+  ).querySelector('svg');
+
+  expect([
+    plain?.getAttribute('width'),
+    plain?.getAttribute('height'),
+  ]).toStrictEqual([null, null]);
+  expect([
+    natural?.getAttribute('width'),
+    natural?.getAttribute('height'),
+  ]).toStrictEqual(['460', '200']);
+  expect([
+    narrowed?.getAttribute('width'),
+    narrowed?.getAttribute('height'),
+  ]).toStrictEqual(['230', '200']);
+});
+
 test('each tree has its own arrowhead marker, and its connectors refer to it', () => {
   const container = draw(
     <div>

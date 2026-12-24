@@ -13,9 +13,10 @@ import { MarkerDef } from './MarkerDef.tsx';
  * the boxes of the node renderer, and beneath them the connectors linking
  * each parent to its children. Handlers, state and focus inside the node
  * drawings work as anywhere else in React; give `getKey` so that a node keeps
- * its elements when the tree changes. The layout is computed again only when
- * the tree or a layout option changes: the renderer, its options, the
- * spacing, `shouldSkipBranch` or `getKey`.
+ * its elements when the tree changes. With `naturalSize`, it is drawn one
+ * user unit to a pixel instead of filling its container's width. The layout
+ * is computed again only when the tree or a layout option changes: the
+ * renderer, its options, the spacing, `shouldSkipBranch` or `getKey`.
  * @param props - The tree, how it is laid out and how it is drawn.
  * @returns The `<svg>` element.
  */
@@ -31,6 +32,7 @@ export function TreeSvg<TNode extends object, TOptions>(
     getKey,
     arrowRendererOptions = {},
     idPrefix,
+    naturalSize = false,
     svgProps,
   } = props;
   const reactId = useId();
@@ -64,6 +66,8 @@ export function TreeSvg<TNode extends object, TOptions>(
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
+      width={naturalSize ? bounds.width : undefined}
+      height={naturalSize ? bounds.height : undefined}
       {...svgProps}
     >
       {markerId !== undefined && <MarkerDef id={markerId} />}
